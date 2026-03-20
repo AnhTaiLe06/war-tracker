@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>War Tracker</title>
+        <link rel="stylesheet" href="style.css">
+
+        <!-- 2D map -->
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+        <!-- 3D map -->
+         <script src="https://unpkg.com/globe.gl@2.30.0/dist/globe.gl.min.js"></script>
+    </head>
+
+    <body>
+        <h1 class="gradient-text">WAR TRACKER</h1>
+
+        <div class="toggle">
+            <button class="toggle-btn active" onclick="show2D(this)">2D</button>
+            <button class="toggle-btn" onclick="show3D(this)">3D</button>
+        </div>
+
+        <div id="map2D"></div>
+        <div id="map3D"></div>
+
+        <script src="data.js"></script>
+        <script src="map2D.js"></script>
+        <script src="map3D.js"></script>
+        <script src="main.js"></script>
+
+    </body>
+</html>
