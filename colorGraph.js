@@ -24,13 +24,23 @@ function coloringGraph(conflicts) {
                 usedColor.add(colors[adj[country][i]]);
         }
 
-        let cnt = 0;
-        while (true) {
-            if (!usedColor.has(cnt)) {
-                colors[country] = cnt;
+        let pos = Math.floor(Math.random() * COLORS.length);
+        let check = false;
+        for (let i = pos; i < COLORS.length; i++) {
+            if (!usedColor.has(i)) {
+                colors[country] = i;
+                check = true;
                 break;
             }
-            cnt++;
+        }
+        if (!check) {
+            for (let i = pos - 1; i >= 0; i--) {
+                if (!usedColor.has(i)) {
+                    colors[country] = i;
+                    check = true;
+                    break;
+                }
+            }
         }
     }
     return colors;

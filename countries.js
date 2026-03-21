@@ -11,6 +11,7 @@ const manualCoordinates = {
   // API has wrong [lat,lng]
   "Iran":               { lat: 32.4,  lng: 53.6  },
   "India":              { lat: 20.5,  lng: 78.9  },
+  "Israel": { lat: 31.0, lng: 35.0 },
 };
 
 const COLORS = [
@@ -19,9 +20,17 @@ const COLORS = [
   "#10b981",  
   "#f59e0b",  
   "#8b5cf6",  
-  "#ec4899", 
-  "#06b6d4", 
-  "#84cc16", 
+  "#ec4899",  
+  "#06b6d4",  
+  "#84cc16",  
+  "#f97316",  
+  "#14b8a6",  
+  "#a855f7",  
+  "#eab308",  
+  "#6366f1",  
+  "#d946ef",  
+  "#0ea5e9",  
+  "#78716c", 
 ];
 
 async function getCoordinates(countryName)
