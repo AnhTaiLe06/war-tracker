@@ -1,6 +1,8 @@
 # PROJECT: WAR TRACKER
 
 ## Description:
+I deployed this project on Render, so we can access it by this URL:
+https://war-tracker.onrender.com
 
 War Tracker is an interactive web application that visualizes ongoing global conflicts on both a 2D map and a 3D globe. It uses graph coloring theory to automatically assign alliance colors — countries in conflict are guaranteed different colors, while countries that share no direct conflicts may share a color, implying potential alignment. Built with Leaflet.js, Globe.gl, and Node.js.
 
