@@ -1,11 +1,12 @@
 let map2D;
+const countryByName = {};
 
 function getCountryStyle(feature) {
   const countryName = feature.properties.name;
 
   if (countryByName[countryName] != null) {
     return {
-      fillColor: ALLIANCE_COLORS[countryByName[countryName].alliance], // same allience will have the same color
+      fillColor: countryByName[countryName]["color"],
       fillOpacity: 0.6,
       color: "#000000",
       weight: 0.5,
@@ -25,14 +26,13 @@ function addDescribtion(feature, layer) {
 
   if (countryByName[countryName] != null) {
     layer.bindPopup(`
-        <b>${countryByName[countryName].name}</b><br>
-        Alliance: ${countryByName[countryName].alliance}
+        <b>${countryName}</b>
       `);
   }
 
 }
 
-async function colorCountries() {
+async function colorCountries(countries, conflicts) {
   const url = "https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson";
 
   const response = await fetch(url);
@@ -47,20 +47,19 @@ async function colorCountries() {
   for (let i = 0; i < data.features.length; i++)
     CountriesName[data.features[i].properties.name] = true;
 
-  for (let i = 0; i < COUNTRIES.length; i++) {
+  for (let i = 0; i < countries.length; i++) {
 
-    if (CountriesName[COUNTRIES[i].name] == null) {
-      let marker = L.circleMarker([COUNTRIES[i].lat, COUNTRIES[i].lng], {
+    if (CountriesName[countries[i]["name"]] == null) {
+      let marker = L.circleMarker([countries[i]["lat"], countries[i]["lng"]], {
         radius: 5,
-        fillColor: ALLIANCE_COLORS[COUNTRIES[i].alliance],
+        fillColor: countries[i]["color"],
         color: "#ffffff",
         weight: 0.5,
         fillOpacity: 0.6
       }).addTo(map2D);
 
       marker.bindPopup(`
-        <b>${COUNTRIES[i].name}</b><br>
-        Alliance: ${COUNTRIES[i].alliance}
+        <b>${countries[i]["name"]}</b>
       `);
     }
 
@@ -68,28 +67,32 @@ async function colorCountries() {
 
 }
 
-function drawConflictLine() {
+function drawConflictLine(countries, conflicts) {
 
-  for (let i = 0; i < CONFLICTS.length; i++) {
-    const start = countryByName[CONFLICTS[i].from];
-    const end = countryByName[CONFLICTS[i].to];
+  for (let i = 0; i < conflicts.length; i++) {
+    const start = countryByName[conflicts[i].country1];
+    const end = countryByName[conflicts[i].country2];
 
     L.polyline(
-      [[start.lat, start.lng], [end.lat, end.lng]],
+      [[start["lat"], start["lng"]], [end["lat"], end["lng"]]],
       { color: "#ef4444", weight: 1.5, opacity: 0.7, dashArray: "6 4" }
     ).addTo(map2D);
   }
 }
 
-function create2DMap() {
+function create2DMap(countries, conflicts) {
   map2D = L.map("map2D").setView([20, 12], 2);
 
   L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
     attribution: "© OpenStreetMap © CARTO"
   }).addTo(map2D);
 
-  colorCountries();
-  drawConflictLine();
+  for(let i=0; i<countries.length; i++)
+  {
+    countryByName[countries[i]["name"]] = countries[i];
+  }
+
+  colorCountries(countries, conflicts);
+  drawConflictLine(countries, conflicts);
 }
 
-create2DMap();

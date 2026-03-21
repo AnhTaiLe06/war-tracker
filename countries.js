@@ -7,9 +7,13 @@ const manualCoordinates = {
   "ISIL-K":             { lat: 34.5,  lng: 69.1  },
   "Yemen":              { lat: 15.5,  lng: 48.5  },
   "Myanmar Resistance": { lat: 19.0,  lng: 96.5  },
+
+  // API has wrong [lat,lng]
+  "Iran":               { lat: 32.4,  lng: 53.6  },
+  "India":              { lat: 20.5,  lng: 78.9  },
 };
 
-const ALLIANCE_COLORS = [
+const COLORS = [
   "#3b82f6",  
   "#ef4444",  
   "#10b981",  

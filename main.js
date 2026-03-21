@@ -15,3 +15,33 @@ function show3D(btn) {
   document.querySelectorAll(".toggle-btn").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
 }
+
+async function loadData() 
+{
+  const ans = [];
+  const response = await fetch('/api/conflicts');
+  const data = await response.json();
+
+  colors = coloringGraph(data.conflicts);
+  const keys = Object.keys(colors);
+
+  for(let i=0; i<keys.length; i++)
+  {
+    const name = keys[i];
+    const color = COLORS[colors[keys[i]]];
+    const tmp = await getCoordinates(name);
+    const lat = tmp["lat"];
+    const lng = tmp["lng"];
+    ans.push({"name": name, "lat": lat, "lng": lng, "color": color});
+  }
+
+//   for (let i = 0; i < ans.length; i++) {
+//   console.log(ans[i].name, ans[i].lat, ans[i].lng);
+// }
+
+  create2DMap(ans, data.conflicts);
+  create3DMap(ans, data.conflicts);
+
+}
+
+loadData();

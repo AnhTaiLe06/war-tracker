@@ -1,17 +1,17 @@
 
-function buildNewConflictArray() {
+function buildNewConflictArray(conflicts) {
 
   const arr = [];
-  for (let i = 0; i < CONFLICTS.length; i++) {
-    const from = CONFLICTS[i].from;
-    const to = CONFLICTS[i].to;
+  for (let i = 0; i < conflicts.length; i++) {
+    const from = conflicts[i].country1;
+    const to = conflicts[i].country2;
 
     arr.push({
-      startLat: countryByName[from].lat,
-      startLng: countryByName[from].lng,
-      endLat: countryByName[to].lat,
-      endLng: countryByName[to].lng,
-      label: CONFLICTS[i].label,
+      startLat: countryByName[from]["lat"],
+      startLng: countryByName[from]["lng"],
+      endLat: countryByName[to]["lat"],
+      endLng: countryByName[to]["lng"],
+      label: conflicts[i].label,
     });
   }
 
@@ -22,7 +22,7 @@ function getCountryColor(feature) {
   const countryName = feature.properties.name;
 
   if (countryByName[countryName] != null)
-    return ALLIANCE_COLORS[countryByName[countryName].alliance];
+    return countryByName[countryName]["color"];
 
   return "#000000";
 }
@@ -35,7 +35,7 @@ function isConflictCountry(feature) {
   return true;
 }
 
-async function create3DMap() {
+async function create3DMap(countries, conflicts) {
 
   //get the earth
   const myGlobe = Globe()(document.getElementById("map3D"));
@@ -53,8 +53,7 @@ async function create3DMap() {
          .polygonSideColor(() => "rgba(0,0,0,0)")
          .polygonStrokeColor(() => "#ffffff")
          .polygonLabel(feature => {
-            const c = countryByName[feature.properties.name];
-            return `<b>${c.name}</b><br>Alliance: ${c.alliance}`;
+            return `<b>${feature.properties.name}</b>`;
           });
   
   const dotCountries = [];
@@ -64,20 +63,20 @@ async function create3DMap() {
     countriesName[data.features[i].properties.name] = true;
   }
 
-  for(let i=0; i<COUNTRIES.length; i++)
+  for(let i=0; i<countries.length; i++)
   {
-    if(countriesName[COUNTRIES[i].name] == null)
-      dotCountries.push(COUNTRIES[i]);
+    if(countriesName[countries[i]["name"]] == null)
+      dotCountries.push(countries[i]);
   }
 
   myGlobe.pointsData(dotCountries)
          .pointLat("lat")
          .pointLng("lng")
-         .pointColor(color => ALLIANCE_COLORS[color.alliance])
-         .pointLabel(c => `<b>${c.name}</b><br>Alliance: ${c.alliance}`);
+         .pointColor(x => x["color"])
+         .pointLabel(c => `<b>${c.name}</b>`);
 
   //create conflict lines
-  myGlobe.arcsData(buildNewConflictArray())
+  myGlobe.arcsData(buildNewConflictArray(conflicts))
          .arcStartLat("startLat")
          .arcStartLng("startLng")
          .arcEndLat("endLat")
@@ -93,5 +92,3 @@ async function create3DMap() {
   myGlobe.controls().autoRotateSpeed = 0.5;
 
 }
-
-create3DMap();
