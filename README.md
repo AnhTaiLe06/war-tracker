@@ -46,4 +46,4 @@ for live data but hit authentication barriers. So, I decided to use the static d
 
 ## AI
 - I used AI to polish this README. 
-- In this project, I used AI to read the library and provided me what function I should use. It guided me to build the AI and the server for the website. I also used it to generate the data.json content and some coordinates for countries.
+- In this project, I used AI to read the library and provided me what function I should use. It guided me to build the AI and the server for the website. I also used it to generate the data.json content and some coordinates for countries. It guided me for many different parts of my project.
