@@ -1,14 +1,23 @@
 require('dotenv').config();
 const express = require('express');
-const app = express();
-const port = 3000;
+const fs = require('fs');
 
-app.use(express.static('.'));
+function processData(req, res) {
+    const store = fs.readFileSync('data.json');
+    return res.json(JSON.parse(store));
+}
 
-// const ACLED_KEY = process.env.ACLED_KEY;
-// const EMAIL_KEY = process.env.EMAIL_KEY;
-// const CLAUDE_KEY = process.env.CLAUDE_KEY;
+function main() {
+    const app = express();
+    const port = 3000;
 
-app.listen(port, () => {
-    console.log(`Example app listening on port ${port}`)
-});
+    app.use(express.static('.'));
+
+    app.get('/api/conflicts', processData);
+
+    app.listen(port, () => {
+        console.log(`Server running on port ${port}`);
+    });
+}
+
+main();

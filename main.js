@@ -5,7 +5,7 @@ function show2D(btn) {
   document.querySelectorAll(".toggle-btn").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
 
-  leaflet2D.invalidateSize();
+  map2D.invalidateSize();
 }
 
 function show3D(btn) {

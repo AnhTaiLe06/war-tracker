@@ -1,0 +1,16 @@
+{
+  "conflicts": [
+    { "country1": "Russia",       "country2": "Ukraine",    "label": "Russia-Ukraine War"         },
+    { "country1": "Israel",       "country2": "Gaza",       "label": "Israel vs Gaza/Hamas"        },
+    { "country1": "Israel",       "country2": "Iran",       "label": "Iran-Israel Conflict"        },
+    { "country1": "Israel",       "country2": "Lebanon",    "label": "Israel-Hezbollah War"        },
+    { "country1": "Sudan",        "country2": "RSF",        "label": "Sudan Civil War"             },
+    { "country1": "United States of America", "country2": "Yemen", "label": "US-Houthi Strikes"   },
+    { "country1": "Myanmar",      "country2": "Myanmar Resistance", "label": "Myanmar Civil War"  },
+    { "country1": "Somalia",      "country2": "Al-Shabaab", "label": "Somalia vs Al-Shabaab"      },
+    { "country1": "India",        "country2": "Pakistan",   "label": "India-Pakistan Conflict"    },
+    { "country1": "DRC",          "country2": "M23",        "label": "DRC vs M23 Rebels"          },
+    { "country1": "Mali",         "country2": "JNIM",       "label": "Sahel Insurgency"           },
+    { "country1": "Afghanistan",  "country2": "ISIL-K",     "label": "Afghanistan vs ISIL-K"      }
+  ]
+}
