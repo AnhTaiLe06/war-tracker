@@ -27,6 +27,10 @@ body {
   background: #2f2f2f;
 }
 
+#loadError {
+  color: #ef4444;
+}
+
 #map2D, #map3D {
     height: 600px;
     width: 100%;

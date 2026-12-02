@@ -10,9 +10,17 @@ War Tracker is an interactive web application that visualizes ongoing global con
 
 The core idea comes from **graph theory**. Each country involved in a conflict is treated as a node, and each war between two countries is an edge connecting them. I then apply a **greedy graph coloring algorithm** to assign colors — guaranteeing that no two countries directly at war share the same color. Countries with no direct conflict may share a color, which visually implies a potential alliance.
 
-Once colors are assigned, I fetch coordinates for each country from the RestCountries API, and load GeoJSON border data to color entire country shapes rather than just dots. Non-state actors (like Gaza, RSF, Al-Shabaab) use hardcoded coordinates since they don't appear in standard country databases.
+Once colors are assigned, the server fetches country coordinates from REST Countries API v5, and the app loads GeoJSON border data to color entire country shapes rather than just dots. The API key is kept on the server in an environment variable. Non-state actors (like Gaza, RSF, Al-Shabaab) use hardcoded coordinates since they don't appear in standard country databases.
 
 The colored data is then passed to Leaflet.js for the 2D map and Globe.gl for the 3D globe, both reading from the same data source.
+
+## Running Locally
+
+1. Install dependencies with `npm install`.
+2. Copy `.env.example` to `.env` and set `RESTCOUNTRIES_API_KEY` to an API key from [REST Countries](https://restcountries.com/sign-up).
+3. Start the server with `npm start`, then open `http://localhost:3000`.
+
+For a Render deployment, set `RESTCOUNTRIES_API_KEY` in the service's Environment settings as well.
 
 ## Challenges
 
@@ -39,7 +47,7 @@ for live data but hit authentication barriers. So, I decided to use the static d
 - Globe.gl — 3D interactive globe with animated conflict arcs
 
 **Backend**
-- Node.js + Express — serves conflict data via REST API
+- Node.js + Express — serves conflict data and proxies REST Countries requests without exposing the API key
 
 **Data**
 - RestCountries API — fetches country coordinates automatically
