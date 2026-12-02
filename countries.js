@@ -12,6 +12,8 @@ const manualCoordinates = {
   "Iran":               { lat: 32.4,  lng: 53.6  },
   "India":              { lat: 20.5,  lng: 78.9  },
   "Israel": { lat: 31.0, lng: 35.0 },
+  "United States of America": { lat: 39.8, lng: -98.6 },
+  "DRC": { lat: -2.9, lng: 23.7 },
 };
 
 const COLORS = [
@@ -38,13 +40,11 @@ async function getCoordinates(countryName)
     if(manualCoordinates[countryName] != null)
         return manualCoordinates[countryName];
 
-    const url = "https://restcountries.com/v3.1/name/" + countryName;
-
-    const response = await fetch(url);
+    const response = await fetch(`/api/coordinates/${encodeURIComponent(countryName)}`);
     const data = await response.json();
 
-    return {
-        lat: data[0].latlng[0],
-        lng: data[0].latlng[1]
-    };
+    if (!response.ok)
+        throw new Error(data.error || `Unable to load coordinates for ${countryName}.`);
+
+    return data;
 }
